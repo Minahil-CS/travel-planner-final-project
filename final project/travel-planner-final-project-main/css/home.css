@@ -1,0 +1,231 @@
+/* ===== HOME PAGE STYLES ===== */
+
+/* HERO */
+.home-hero {
+  background: linear-gradient(rgba(11, 110, 79, 0.75), rgba(22, 163, 74, 0.75)),
+              linear-gradient(135deg, #38BDF8, #16A34A);
+  color: var(--white);
+  text-align: center;
+  padding: 110px 20px;
+}
+
+.home-hero-content h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.home-hero-content h1 span {
+  color: var(--accent-yellow);
+}
+
+.home-hero-content p {
+  font-size: 1.15rem;
+  margin-bottom: 30px;
+  opacity: 0.95;
+}
+
+.home-search {
+  display: flex;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--white);
+  padding: 8px;
+  border-radius: 60px;
+  box-shadow: var(--shadow);
+}
+
+.home-search input {
+  border: none;
+  background: transparent;
+  padding: 12px 18px;
+}
+
+/* DESTINATION CARDS */
+.home-dest-img {
+  height: 180px;
+  width: 100%;
+  overflow: hidden;
+  background: var(--green-light);
+}
+
+.home-dest-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.home-dest-card:hover .home-dest-img img {
+  transform: scale(1.08);
+}
+
+.home-card-body {
+  padding: 20px;
+}
+
+.home-card-body h3 {
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+.home-card-body p {
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+/* FEATURES */
+.home-features {
+  background: var(--white);
+}
+
+.home-feature-card {
+  padding: 28px 20px;
+  text-align: center;
+  border-top: 5px solid var(--green-main);
+}
+
+.home-feature-card:nth-child(2n) {
+  border-top-color: var(--accent-orange);
+}
+
+.home-feature-card:nth-child(3n) {
+  border-top-color: var(--accent-blue);
+}
+
+.home-feature-card span {
+  font-size: 2.6rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.home-feature-card h3 {
+  color: var(--green-dark);
+  margin-bottom: 6px;
+}
+
+/* STATS */
+.home-stats {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+  color: var(--white);
+  padding: 60px 0;
+}
+
+.home-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.home-stats-grid h3 {
+  font-size: 2.6rem;
+  color: var(--accent-yellow);
+}
+
+/* TESTIMONIALS SLIDER */
+.home-slider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.home-slide-box {
+  flex: 1;
+  background: var(--white);
+  padding: 34px 28px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  border-left: 6px solid var(--accent-orange);
+  min-height: 170px;
+}
+
+.home-slide-box p {
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+.home-slide-box h4 {
+  color: var(--green-dark);
+}
+
+.home-slider-btn {
+  background: var(--green-main);
+  color: var(--white);
+  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.home-slider-btn:hover {
+  background: var(--green-dark);
+  transform: scale(1.1);
+}
+
+/* NEWSLETTER */
+.home-newsletter {
+  background: var(--green-light);
+  text-align: center;
+  padding: 60px 0;
+}
+
+.home-newsletter h2 {
+  color: var(--green-dark);
+  margin-bottom: 20px;
+}
+
+.home-news-form {
+  display: flex;
+  gap: 10px;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.home-news-msg {
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .home-hero {
+    padding: 70px 16px;
+  }
+
+  .home-hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .home-search {
+    flex-direction: column;
+    border-radius: 20px;
+  }
+
+  .home-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .home-news-form {
+    flex-direction: column;
+  }
+
+  .home-slider-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* ===== PHOTOS FROM assets/images FOLDER ===== */
+.home-hero {
+  background: linear-gradient(rgba(11, 110, 79, 0.65), rgba(22, 163, 74, 0.55)),
+              url('../assets/images/hero.jpg') center / cover no-repeat;
+}
+

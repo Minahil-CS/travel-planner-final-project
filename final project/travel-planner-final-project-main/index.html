@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanderly - Plan Smarter. Travel Better.</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="pages/destinations.html">Destinations</a>
+        <a href="pages/trip-planner.html">Trip Planner</a>
+        <a href="pages/budget.html">Budget</a>
+        <a href="pages/schedule.html">Schedule</a>
+        <a href="pages/hotels.html">Hotels</a>
+        <a href="pages/checklist.html">Checklist</a>
+        <a href="pages/contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="home-hero">
+    <div class="container home-hero-content">
+      <h1>Discover Your Next <span>Adventure</span></h1>
+      <p>Plan trips, track budgets, find hotels and pack smart, all in one place.</p>
+      <form class="home-search" id="homeSearchForm">
+        <input type="text" id="homeSearchInput" placeholder="Where do you want to go? (Goa, Manali, Paris...)" required>
+        <button type="submit" class="btn btn-accent">Search</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- POPULAR DESTINATIONS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-subtitle">Handpicked places travelers love the most</p>
+      <div class="grid">
+        <div class="card home-dest-card">
+          <div class="home-dest-img">
+    <img src="assets/images/goa.jpg" alt="Goa Beach">
+</div>
+          <div class="home-card-body">
+            <h3>Goa</h3>
+            <p>Sun, sand, seafood and lively beach nights.</p>
+            <a href="pages/destinations.html?search=Goa" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+        <div class="card home-dest-card">
+         <div class="home-dest-img">
+    <img src="assets/images/manali.jpg" alt="Manali Mountains">
+</div>
+          <div class="home-card-body">
+            <h3>Manali</h3>
+            <p>Snowy peaks, cozy cafes and thrilling adventures.</p>
+            <a href="pages/destinations.html?search=Manali" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+        <div class="card home-dest-card">
+         <div class="home-dest-img">
+    <img src="assets/images/jaipur.jpg" alt="Jaipur Palace">
+</div>
+          <div class="home-card-body">
+            <h3>Jaipur</h3>
+            <p>Royal forts, colorful bazaars and rich heritage.</p>
+            <a href="pages/destinations.html?search=Jaipur" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+        <div class="card home-dest-card">
+          <div class="home-dest-img">
+    <img src="assets/images/kerala.jpg" alt="Kerala Backwaters">
+</div>
+          <div class="home-card-body">
+            <h3>Kerala</h3>
+            <p>Backwaters, houseboats and green tea hills.</p>
+            <a href="pages/destinations.html?search=Kerala" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+        <div class="card home-dest-card">
+          <div class="home-dest-img">
+    <img src="assets/images/paris.jpg" alt="Paris Eiffel Tower">
+</div>
+          <div class="home-card-body">
+            <h3>Paris</h3>
+            <p>Art, romance, food and the iconic Eiffel Tower.</p>
+            <a href="pages/destinations.html?search=Paris" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+        <div class="card home-dest-card">
+          <div class="home-dest-img">
+    <img src="assets/images/maldives.jpg" alt="Maldives Island">
+</div>
+          <div class="home-card-body">
+            <h3>Maldives</h3>
+            <p>Crystal clear water and luxury island resorts.</p>
+            <a href="pages/destinations.html?search=Maldives" class="btn btn-primary">Explore</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section home-features">
+    <div class="container">
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">Powerful tools to make your trip stress free</p>
+      <div class="grid">
+        <a href="pages/trip-planner.html" class="card home-feature-card"><span>🗺️</span><h3>Trip Planner</h3><p>Plan dates, travelers and travel mode.</p></a>
+        <a href="pages/budget.html" class="card home-feature-card"><span>💰</span><h3>Budget Calculator</h3><p>Track every rupee you spend.</p></a>
+        <a href="pages/schedule.html" class="card home-feature-card"><span>📅</span><h3>Day-wise Schedule</h3><p>Build a timeline for each day.</p></a>
+        <a href="pages/hotels.html" class="card home-feature-card"><span>🏨</span><h3>Hotels</h3><p>Search, filter and book stays.</p></a>
+        <a href="pages/checklist.html" class="card home-feature-card"><span>✅</span><h3>Travel Checklist</h3><p>Never forget anything to pack.</p></a>
+        <a href="pages/contact.html" class="card home-feature-card"><span>📞</span><h3>Contact Us</h3><p>Questions? We are here to help.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="home-stats">
+    <div class="container home-stats-grid">
+      <div><h3 class="home-counter" data-target="150">0</h3><p>Destinations</p></div>
+      <div><h3 class="home-counter" data-target="25000">0</h3><p>Happy Travelers</p></div>
+      <div><h3 class="home-counter" data-target="800">0</h3><p>Hotels</p></div>
+      <div><h3 class="home-counter" data-target="12000">0</h3><p>Trips Planned</p></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">What Travelers Say</h2>
+      <p class="section-subtitle">Real stories from our happy users</p>
+      <div class="home-slider">
+        <button class="home-slider-btn" id="homePrev">&#10094;</button>
+        <div class="home-slide-box">
+          <p id="homeSlideText"></p>
+          <h4 id="homeSlideName"></h4>
+        </div>
+        <button class="home-slider-btn" id="homeNext">&#10095;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="home-newsletter">
+    <div class="container">
+      <h2>Get Travel Deals in Your Inbox</h2>
+      <form id="homeNewsForm" class="home-news-form">
+        <input type="email" id="homeNewsEmail" placeholder="Enter your email">
+        <button type="submit" class="btn btn-accent">Subscribe</button>
+      </form>
+      <p id="homeNewsMsg" class="home-news-msg"></p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="pages/destinations.html">Destinations</a></p>
+          <p><a href="pages/trip-planner.html">Trip Planner</a></p>
+          <p><a href="pages/hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="pages/contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
