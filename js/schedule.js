@@ -43,6 +43,7 @@
   const actNotesInput = document.getElementById('scheduleActNotes');
 
   const timelineListEl = document.getElementById('scheduleTimelineList');
+  const categoryLegendEl = document.getElementById('scheduleCategoryLegend');
   const emptyStateEl = document.getElementById('scheduleEmptyState');
   const printViewEl = document.getElementById('schedulePrintView');
 
@@ -95,6 +96,26 @@
       day: 'numeric',
       year: 'numeric'
     });
+  }
+
+  function formatTripDateRange() {
+    const startObj = addDaysToDateStr(state.startDate, 0);
+    const endObj = addDaysToDateStr(state.startDate, state.numDays - 1);
+    if (state.numDays === 1) return formatFullDate(startObj);
+    const fmtOpts = { month: 'short', day: 'numeric', year: 'numeric' };
+    return `${startObj.toLocaleDateString('en-US', fmtOpts)} – ${endObj.toLocaleDateString('en-US', fmtOpts)}`;
+  }
+
+  function initCategoryControls() {
+    const names = Object.keys(CATEGORIES);
+    const optionsHtml = names.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+    if (actCategoryInput) actCategoryInput.innerHTML = optionsHtml;
+    if (editCategoryInput) editCategoryInput.innerHTML = optionsHtml;
+    if (categoryLegendEl) {
+      categoryLegendEl.innerHTML = names
+        .map(cat => `<span class="schedule-legend-chip ${CATEGORIES[cat].badgeClass}">${escapeHtml(cat)}</span>`)
+        .join('');
+    }
   }
 
   function formatTime12h(time24) {
@@ -311,12 +332,7 @@
     if (daysBadge) daysBadge.textContent = `${state.numDays} ${state.numDays === 1 ? 'Day' : 'Days'} Planned`;
 
     if (dateRangeEl) {
-      const startObj = addDaysToDateStr(state.startDate, 0);
-      const endObj = addDaysToDateStr(state.startDate, state.numDays - 1);
-      const fmtOpts = { month: 'short', day: 'numeric', year: 'numeric' };
-      dateRangeEl.textContent = state.numDays === 1
-        ? formatFullDate(startObj)
-        : `${startObj.toLocaleDateString('en-US', fmtOpts)} – ${endObj.toLocaleDateString('en-US', fmtOpts)}`;
+      dateRangeEl.textContent = formatTripDateRange();
     }
 
     if (overallTextEl) overallTextEl.textContent = `${done} / ${total} activities completed (${percent}%)`;
@@ -489,11 +505,7 @@
   function renderPrintView() {
     if (!printViewEl) return;
 
-    const startObj = addDaysToDateStr(state.startDate, 0);
-    const endObj = addDaysToDateStr(state.startDate, state.numDays - 1);
-    const rangeText = state.numDays === 1
-      ? formatFullDate(startObj)
-      : `${formatShortDate(startObj)} – ${formatFullDate(endObj)}`;
+    const rangeText = formatTripDateRange();
 
     const daySections = [];
     for (let d = 1; d <= state.numDays; d++) {
@@ -1088,5 +1100,6 @@
   }
 
   // Initial render
+  initCategoryControls();
   renderAll();
 })();

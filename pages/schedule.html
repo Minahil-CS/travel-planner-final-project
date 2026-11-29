@@ -123,14 +123,7 @@
 
             <div class="schedule-field">
               <label for="scheduleActCategory">Category *</label>
-              <select id="scheduleActCategory" name="category" required>
-                <option value="Sightseeing">Sightseeing</option>
-                <option value="Food">Food</option>
-                <option value="Travel">Travel</option>
-                <option value="Rest">Rest</option>
-                <option value="Adventure">Adventure</option>
-                <option value="Shopping">Shopping</option>
-              </select>
+              <select id="scheduleActCategory" name="category" required></select>
             </div>
           </div>
 
@@ -185,15 +178,8 @@
           </div>
         </div>
 
-        <!-- Category Quick Legend -->
-        <div class="schedule-category-legend" aria-hidden="true">
-          <span class="schedule-legend-chip schedule-cat-sightseeing">Sightseeing</span>
-          <span class="schedule-legend-chip schedule-cat-food">Food</span>
-          <span class="schedule-legend-chip schedule-cat-travel">Travel</span>
-          <span class="schedule-legend-chip schedule-cat-rest">Rest</span>
-          <span class="schedule-legend-chip schedule-cat-adventure">Adventure</span>
-          <span class="schedule-legend-chip schedule-cat-shopping">Shopping</span>
-        </div>
+        <!-- Category Quick Legend (populated by JS) -->
+        <div class="schedule-category-legend" id="scheduleCategoryLegend" aria-hidden="true"></div>
 
         <!-- Vertical Timeline Container -->
         <div class="schedule-timeline" id="scheduleTimelineList" role="list">
@@ -238,14 +224,7 @@
 
           <div class="schedule-field">
             <label for="scheduleEditCategory">Category *</label>
-            <select id="scheduleEditCategory" name="editCategory" required>
-              <option value="Sightseeing">Sightseeing</option>
-              <option value="Food">Food</option>
-              <option value="Travel">Travel</option>
-              <option value="Rest">Rest</option>
-              <option value="Adventure">Adventure</option>
-              <option value="Shopping">Shopping</option>
-            </select>
+            <select id="scheduleEditCategory" name="editCategory" required></select>
           </div>
 
           <div class="schedule-field">
