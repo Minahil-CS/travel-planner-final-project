@@ -15,7 +15,6 @@
 
   // DOM References
   const tripTitleDisplay = document.getElementById('scheduleTripTitleDisplay');
-  const daysBadge = document.getElementById('scheduleDaysBadge');
   const dateRangeEl = document.getElementById('scheduleDateRange');
   const overallTextEl = document.getElementById('scheduleOverallText');
   const overallFillEl = document.getElementById('scheduleOverallFill');
@@ -329,7 +328,6 @@
     const percent = total > 0 ? Math.round((done / total) * 100) : 0;
 
     if (tripTitleDisplay) tripTitleDisplay.textContent = state.tripName || 'My Travel Itinerary';
-    if (daysBadge) daysBadge.textContent = `${state.numDays} ${state.numDays === 1 ? 'Day' : 'Days'} Planned`;
 
     if (dateRangeEl) {
       dateRangeEl.textContent = formatTripDateRange();
