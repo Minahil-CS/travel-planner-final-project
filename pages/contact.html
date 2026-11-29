@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Wanderly</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/contact.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (do not change) ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <h1>Get in Touch</h1>
+    <p>Have a question about your trip or need help planning? We are here to assist you.</p>
+  </section>
+
+  <!-- ===== CONTACT PAGE CONTENT STARTS HERE ===== -->
+  <main class="container section contact-page">
+    <!-- Contact Information Cards -->
+    <div class="info-cards-grid">
+      <article class="info-card">
+        <div class="icon-badge"><i class="fa-solid fa-location-dot"></i></div>
+        <h2>Office Address</h2>
+        <p>42 Greenleaf Plaza, Suite 300<br>Emerald City, EC 80410</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-badge"><i class="fa-solid fa-phone"></i></div>
+        <h2>Phone Support</h2>
+        <p>+1 (800) 555-0194<br>+1 (800) 555-0148</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-badge"><i class="fa-solid fa-envelope"></i></div>
+        <h2>Email Us</h2>
+        <p>hello@wanderlytravel.com<br>support@wanderlytravel.com</p>
+      </article>
+
+      <article class="info-card">
+        <div class="icon-badge"><i class="fa-solid fa-clock"></i></div>
+        <h2>Working Hours</h2>
+        <p>Monday – Friday: 8:30 AM – 6:30 PM<br>Saturday: 9:30 AM – 3:30 PM</p>
+      </article>
+    </div>
+
+    <!-- Contact Form + Embedded Map -->
+    <div class="contact-grid">
+      <div class="form-card">
+        <h2>Send Us a Message</h2>
+
+        <!-- Animated success message -->
+        <div id="successBanner" class="success-banner hidden" role="status" aria-live="polite">
+          <i class="fa-solid fa-circle-check"></i>
+          <div>
+            <strong>Message Sent Successfully!</strong>
+            <p>Your message has been saved and our team will reply soon.</p>
+          </div>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Minahil Fatima" autocomplete="name">
+            <small class="error-text" id="fullNameError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input type="email" id="email" name="email" placeholder="minahil@example.com" autocomplete="email">
+              <small class="error-text" id="emailError"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="+92 300 1234567" autocomplete="tel">
+              <small class="error-text" id="phoneError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject <span class="required">*</span></label>
+            <select id="subject" name="subject">
+              <option value="">Select a topic</option>
+              <option value="General Enquiry">General Enquiry</option>
+              <option value="Trip Help">Trip Help</option>
+              <option value="Booking Issue">Booking Issue</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Partnership">Partnership</option>
+            </select>
+            <small class="error-text" id="subjectError"></small>
+          </div>
+
+          <div class="form-group">
+            <div class="label-meta">
+              <label for="message">Message <span class="required">*</span></label>
+              <span id="charCounter" class="char-counter">0 / 500</span>
+            </div>
+            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Share your question or trip details (at least 20 characters)..."></textarea>
+            <small class="error-text" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <i class="fa-solid fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Embedded Map -->
+      <div class="map-card">
+        <h2>Visit Our Travel Desk</h2>
+        <p class="section-lead">Find our main planning hub on the map below.</p>
+        <div class="map-frame-wrap">
+          <iframe
+            title="Wanderly Office Map"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=73.0500%2C31.4000%2C73.1200%2C31.4500&layer=mapnik&marker=31.4250%2C73.0850"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ Accordion Section (6 questions, one open at a time) -->
+    <section class="faq-section" aria-labelledby="faqHeading">
+      <div class="section-header">
+        <h2 id="faqHeading">Frequently Asked Questions</h2>
+        <p class="section-lead">Quick answers to common questions about planning trips with Wanderly.</p>
+      </div>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How do I start building a custom trip itinerary?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Open the Trip Planner page from the navigation bar, pick your destination and travel dates, and add activities or day-wise stops directly to your plan.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Can I track my packing progress across categories?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Yes. The Travel Checklist organizes essentials into categories such as Documents, Clothing, Toiletries, and Electronics, and tracks your completion percentage automatically.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How does the Budget Calculator help estimate trip costs?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Enter expected costs for transport, stays, meals, and activities in the Budget Calculator to see your estimated total before you depart.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How quickly does support respond to Booking Issues?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Messages submitted with the Booking Issue subject are prioritized during working hours and typically receive a response within one business day.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>Are contact form submissions saved locally in my browser?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Yes. When you submit a valid message on this page, it is stored in your browser's localStorage under the key contact_messages along with a timestamp.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button type="button" class="accordion-trigger" aria-expanded="false">
+            <span>How can travel agencies or creators request a partnership?</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="accordion-panel">
+            <p>Choose Partnership in the Subject dropdown above and include details about your organization, audience, or collaboration idea in the message box.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Team (7 members) + Social Media Icon Links -->
+    <section class="team-section" aria-labelledby="teamHeading">
+      <div class="section-header">
+        <h2 id="teamHeading">Meet the Team</h2>
+        <p class="section-lead">The builders behind each section of the Wanderly travel planner.</p>
+      </div>
+
+      <div class="team-grid">
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">N</div>
+          <h3>Nitin</h3>
+          <p class="team-role">Home and Destination Explorer</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">S</div>
+          <h3>Samrithi</h3>
+          <p class="team-role">Trip Planner</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">VK</div>
+          <h3>Vimal Kumar</h3>
+          <p class="team-role">Budget Calculator</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">J</div>
+          <h3>Jenish</h3>
+          <p class="team-role">Day-wise Schedule</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">GP</div>
+          <h3>Giri Prasad</h3>
+          <p class="team-role">Hotels</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">P</div>
+          <h3>Priyanka</h3>
+          <p class="team-role">Travel Checklist</p>
+        </article>
+
+        <article class="team-card">
+          <div class="avatar" aria-hidden="true">F</div>
+          <h3>Minahil Fatima</h3>
+          <p class="team-role">Contact Page</p>
+        </article>
+      </div>
+
+      <!-- Social Media Icon Links -->
+      <div class="social-bar" aria-label="Social media links">
+        <span class="social-label">Connect with Wanderly:</span>
+        <div class="social-links">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ===== CONTACT PAGE CONTENT ENDS HERE ===== -->
+
+  <!-- ===== FOOTER (do not change) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/contact.js"></script>
+</body>
+</html>
