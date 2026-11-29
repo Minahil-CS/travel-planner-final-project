@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule - Wanderly</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/schedule.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (do not change) ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html" class="active">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <h1>Your Day-wise Itinerary</h1>
+    <p>Plan your daily schedule, organize activities, and track your trip progress</p>
+  </section>
+
+  <!-- ===== YOUR PAGE CONTENT STARTS HERE ===== -->
+  <main class="container section schedule-main">
+
+    <!-- Overall Trip Progress & Quick Actions -->
+    <section class="card schedule-static-card schedule-overview-card" aria-label="Overall Trip Summary">
+      <div class="schedule-overview-top">
+        <div class="schedule-overview-info">
+          <span class="schedule-badge" id="scheduleDaysBadge">3 Days Planned</span>
+          <h2 id="scheduleTripTitleDisplay">My Travel Itinerary</h2>
+          <p id="scheduleDateRange" class="schedule-date-range">Select your start date to begin</p>
+        </div>
+
+        <div class="schedule-overview-actions">
+          <button type="button" id="scheduleSampleBtn" class="btn btn-accent schedule-btn-sm">
+            Add Sample Itinerary
+          </button>
+          <button type="button" id="schedulePrintBtn" class="btn btn-outline schedule-btn-sm">
+            Print Itinerary
+          </button>
+          <button type="button" id="scheduleResetAllBtn" class="btn btn-danger schedule-btn-sm">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <div class="schedule-overall-progress">
+        <div class="schedule-progress-meta">
+          <span>Overall Trip Progress</span>
+          <span id="scheduleOverallText">0 / 0 activities completed (0%)</span>
+        </div>
+        <div class="schedule-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scheduleOverallTrack">
+          <div class="schedule-progress-fill" id="scheduleOverallFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trip Setup Card -->
+    <section class="card schedule-static-card schedule-setup-card" aria-label="Trip Setup">
+      <h2 class="schedule-card-heading">Trip Setup</h2>
+      <form id="scheduleSetupForm" class="schedule-setup-form">
+        <div class="schedule-field">
+          <label for="scheduleTripName">Trip Name</label>
+          <input type="text" id="scheduleTripName" name="tripName" required maxlength="60" placeholder="e.g. Goa Family Vacation">
+        </div>
+
+        <div class="schedule-field">
+          <label for="scheduleStartDate">Start Date</label>
+          <input type="date" id="scheduleStartDate" name="startDate" required>
+        </div>
+
+        <div class="schedule-field">
+          <label for="scheduleNumDays">Number of Days</label>
+          <input type="number" id="scheduleNumDays" name="numDays" min="1" max="30" required value="3">
+        </div>
+
+        <div class="schedule-setup-submit">
+          <button type="submit" class="btn btn-primary schedule-generate-btn">Generate Days</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Day Tabs Bar -->
+    <section class="schedule-tabs-section" aria-label="Trip Days">
+      <div class="schedule-tabs-header">
+        <div class="schedule-tabs" id="scheduleDayTabs" role="tablist" aria-label="Select itinerary day">
+          <!-- Day buttons rendered by JS -->
+        </div>
+        <p class="schedule-tabs-hint">Tip: Drag an activity onto a day tab or use Move to shift days.</p>
+      </div>
+    </section>
+
+    <!-- Main Workspace: Add Activity Form + Vertical Timeline -->
+    <div class="schedule-workspace">
+
+      <!-- Left Column: Add Activity Form -->
+      <aside class="card schedule-static-card schedule-form-card" aria-label="Add New Activity">
+        <div class="schedule-form-header">
+          <h2>Add Activity</h2>
+          <span class="schedule-active-day-pill" id="scheduleFormDayBadge">Day 1</span>
+        </div>
+
+        <form id="scheduleActivityForm" class="schedule-activity-form">
+          <div class="schedule-form-row">
+            <div class="schedule-field">
+              <label for="scheduleActTime">Time *</label>
+              <input type="time" id="scheduleActTime" name="time" required value="09:00">
+            </div>
+
+            <div class="schedule-field">
+              <label for="scheduleActCategory">Category *</label>
+              <select id="scheduleActCategory" name="category" required>
+                <option value="Sightseeing">Sightseeing</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Rest">Rest</option>
+                <option value="Adventure">Adventure</option>
+                <option value="Shopping">Shopping</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleActTitle">Activity Title *</label>
+            <input type="text" id="scheduleActTitle" name="title" required maxlength="80" placeholder="e.g. Visit Chapora Fort">
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleActLocation">Location</label>
+            <input type="text" id="scheduleActLocation" name="location" maxlength="80" placeholder="e.g. North Goa">
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleActNotes">Notes</label>
+            <textarea id="scheduleActNotes" name="notes" rows="3" maxlength="250" placeholder="Carry sunscreen, camera, and water bottle..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary schedule-add-btn">+ Add to Schedule</button>
+        </form>
+      </aside>
+
+      <!-- Right Column: Day Summary & Timeline -->
+      <section class="card schedule-static-card schedule-timeline-card" aria-label="Day Activities Timeline">
+        <div class="schedule-day-header">
+          <div class="schedule-day-title-group">
+            <h2 id="scheduleActiveDayHeading">Day 1</h2>
+            <p id="scheduleActiveDayDate" class="schedule-active-day-date"></p>
+          </div>
+
+          <div class="schedule-day-controls">
+            <button type="button" id="scheduleSortBtn" class="schedule-tool-btn">
+              Sort by Time
+            </button>
+            <button type="button" id="scheduleClearDayBtn" class="schedule-tool-btn schedule-tool-btn-danger">
+              Clear Day
+            </button>
+          </div>
+        </div>
+
+        <!-- Per-Day Summary & Progress -->
+        <div class="schedule-day-summary">
+          <div class="schedule-day-stats">
+            <span>Total: <strong id="scheduleDayTotal">0</strong></span>
+            <span>Completed: <strong id="scheduleDayCompleted">0</strong></span>
+          </div>
+          <div class="schedule-day-progress-wrap">
+            <div class="schedule-day-progress-track">
+              <div class="schedule-day-progress-fill" id="scheduleDayProgressFill" style="width: 0%"></div>
+            </div>
+            <span class="schedule-day-percent" id="scheduleDayPercent">0%</span>
+          </div>
+        </div>
+
+        <!-- Category Quick Legend -->
+        <div class="schedule-category-legend" aria-hidden="true">
+          <span class="schedule-legend-chip schedule-cat-sightseeing">Sightseeing</span>
+          <span class="schedule-legend-chip schedule-cat-food">Food</span>
+          <span class="schedule-legend-chip schedule-cat-travel">Travel</span>
+          <span class="schedule-legend-chip schedule-cat-rest">Rest</span>
+          <span class="schedule-legend-chip schedule-cat-adventure">Adventure</span>
+          <span class="schedule-legend-chip schedule-cat-shopping">Shopping</span>
+        </div>
+
+        <!-- Vertical Timeline Container -->
+        <div class="schedule-timeline" id="scheduleTimelineList" role="list">
+          <!-- Timeline cards rendered by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="schedule-empty-state" id="scheduleEmptyState">
+          <div class="schedule-empty-icon" aria-hidden="true">📅</div>
+          <h3>No activities planned for this day yet</h3>
+          <p>Use the form on the left to add an activity, or click <strong>Add Sample Itinerary</strong> above to load a demo trip.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Print-Only Full Multi-Day Itinerary -->
+    <section class="schedule-print-view" id="schedulePrintView" aria-hidden="true"></section>
+
+    <!-- Edit Activity Modal -->
+    <dialog id="scheduleEditDialog" class="schedule-dialog" closedby="any" aria-labelledby="scheduleEditTitle">
+      <div class="schedule-dialog-body">
+        <div class="schedule-dialog-header">
+          <h2 id="scheduleEditTitle">Edit Activity</h2>
+          <button type="button" id="scheduleEditCloseBtn" class="schedule-dialog-close" aria-label="Close edit dialog">&times;</button>
+        </div>
+
+        <form id="scheduleEditForm" class="schedule-activity-form">
+          <input type="hidden" id="scheduleEditId">
+
+          <div class="schedule-form-row">
+            <div class="schedule-field">
+              <label for="scheduleEditDay">Day</label>
+              <select id="scheduleEditDay" name="editDay" required></select>
+            </div>
+
+            <div class="schedule-field">
+              <label for="scheduleEditTime">Time *</label>
+              <input type="time" id="scheduleEditTime" name="editTime" required>
+            </div>
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleEditCategory">Category *</label>
+            <select id="scheduleEditCategory" name="editCategory" required>
+              <option value="Sightseeing">Sightseeing</option>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Rest">Rest</option>
+              <option value="Adventure">Adventure</option>
+              <option value="Shopping">Shopping</option>
+            </select>
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleEditTitleInput">Activity Title *</label>
+            <input type="text" id="scheduleEditTitleInput" name="editTitle" required maxlength="80">
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleEditLocation">Location</label>
+            <input type="text" id="scheduleEditLocation" name="editLocation" maxlength="80">
+          </div>
+
+          <div class="schedule-field">
+            <label for="scheduleEditNotes">Notes</label>
+            <textarea id="scheduleEditNotes" name="editNotes" rows="3" maxlength="250"></textarea>
+          </div>
+
+          <div class="schedule-dialog-footer">
+            <button type="button" id="scheduleEditCancelBtn" class="btn btn-outline schedule-btn-sm">Cancel</button>
+            <button type="submit" class="btn btn-primary schedule-btn-sm">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Accessible Live Announcements & Toast -->
+    <div id="scheduleLiveRegion" class="schedule-sr-only" aria-live="polite"></div>
+    <div id="scheduleToast" class="schedule-toast" role="status" aria-live="polite"></div>
+
+  </main>
+  <!-- ===== YOUR PAGE CONTENT ENDS HERE ===== -->
+
+  <!-- ===== FOOTER (do not change) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/schedule.js"></script>
+</body>
+</html>
