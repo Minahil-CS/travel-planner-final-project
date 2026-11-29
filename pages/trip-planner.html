@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Your Trip - Wanderly</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/trip-planner.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html" class="active">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <h1>Plan Your Trip</h1>
+    <p>Your next adventure starts with a little planning. Let's make it memorable!</p>
+  </section>
+
+  <main class="container trip-planner-main">
+
+    <div class="trip-planner-duration-bar" aria-live="polite">
+      <span>✈ Your trip duration</span>
+      <strong id="tripPlannerLiveDuration">Select your travel dates</strong>
+    </div>
+
+    <section class="trip-planner-card" id="tripPlannerFormCard">
+
+      <div class="trip-planner-heading">
+        <div>
+          <span class="trip-planner-eyebrow">YOUR JOURNEY, YOUR WAY</span>
+          <h2>Create Your Trip</h2>
+          <p>Complete these four simple steps to plan your adventure.</p>
+        </div>
+        <span class="trip-planner-step-count" id="tripPlannerStepCount">STEP 1 OF 4</span>
+      </div>
+
+      <div class="trip-planner-progress">
+        <div class="trip-planner-progress-track">
+          <div class="trip-planner-progress-fill" id="tripPlannerProgressFill"></div>
+        </div>
+        <div class="trip-planner-progress-labels">
+          <span class="trip-planner-progress-label active">Destination</span>
+          <span class="trip-planner-progress-label">Travelers</span>
+          <span class="trip-planner-progress-label">Preferences</span>
+          <span class="trip-planner-progress-label">Review</span>
+        </div>
+      </div>
+
+      <form id="tripPlannerForm" novalidate>
+
+        <section class="trip-planner-step active" data-step="1">
+          <div class="trip-planner-step-title">
+            <span class="trip-planner-step-icon">📍</span>
+            <div>
+              <h3>Where do you want to go?</h3>
+              <p>Choose your destination and travel dates.</p>
+            </div>
+          </div>
+
+          <div class="trip-planner-field">
+            <label for="tripPlannerDestination">Destination *</label>
+            <input
+              type="text"
+              id="tripPlannerDestination"
+              list="tripPlannerDestinationList"
+              placeholder="e.g. Goa, Manali, Jaipur..."
+              autocomplete="off"
+              required
+            >
+            <datalist id="tripPlannerDestinationList">
+              <option value="Goa, India"></option>
+              <option value="Manali, India"></option>
+              <option value="Jaipur, India"></option>
+              <option value="Kerala, India"></option>
+              <option value="Paris, France"></option>
+              <option value="Bali, Indonesia"></option>
+              <option value="Maldives"></option>
+              <option value="Tokyo, Japan"></option>
+              <option value="Dubai, UAE"></option>
+              <option value="Singapore"></option>
+            </datalist>
+          </div>
+
+          <div class="trip-planner-field-grid">
+            <div class="trip-planner-field">
+              <label for="tripPlannerStartDate">Start Date *</label>
+              <input type="date" id="tripPlannerStartDate" required>
+            </div>
+            <div class="trip-planner-field">
+              <label for="tripPlannerEndDate">End Date *</label>
+              <input type="date" id="tripPlannerEndDate" required>
+            </div>
+          </div>
+
+          <div class="trip-planner-error" id="tripPlannerStep1Error" role="alert"></div>
+
+          <div class="trip-planner-actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next="2">Continue →</button>
+          </div>
+        </section>
+
+        <section class="trip-planner-step" data-step="2">
+          <div class="trip-planner-step-title">
+            <span class="trip-planner-step-icon">👥</span>
+            <div>
+              <h3>Who's coming along?</h3>
+              <p>Tell us about your travel group.</p>
+            </div>
+          </div>
+
+          <div class="trip-planner-counter-group">
+            <div class="trip-planner-counter">
+              <div>
+                <strong>Adults</strong>
+                <small>Age 13 or above</small>
+              </div>
+              <div class="trip-planner-counter-controls">
+                <button type="button" data-counter="adults" data-change="-1" aria-label="Decrease adults">−</button>
+                <strong id="tripPlannerAdults">1</strong>
+                <button type="button" data-counter="adults" data-change="1" aria-label="Increase adults">+</button>
+              </div>
+            </div>
+
+            <div class="trip-planner-counter">
+              <div>
+                <strong>Children</strong>
+                <small>Age below 13</small>
+              </div>
+              <div class="trip-planner-counter-controls">
+                <button type="button" data-counter="children" data-change="-1" aria-label="Decrease children">−</button>
+                <strong id="tripPlannerChildren">0</strong>
+                <button type="button" data-counter="children" data-change="1" aria-label="Increase children">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="trip-planner-field">
+            <label>What kind of trip is this?</label>
+            <div class="trip-planner-option-grid" id="tripPlannerTripTypes">
+              <button type="button" class="trip-planner-option selected" data-type="Solo">🧍 Solo</button>
+              <button type="button" class="trip-planner-option" data-type="Couple">💑 Couple</button>
+              <button type="button" class="trip-planner-option" data-type="Family">👨‍👩‍👧 Family</button>
+              <button type="button" class="trip-planner-option" data-type="Friends">🧑‍🤝‍🧑 Friends</button>
+              <button type="button" class="trip-planner-option" data-type="Business">💼 Business</button>
+            </div>
+          </div>
+
+          <div class="trip-planner-error" id="tripPlannerStep2Error" role="alert"></div>
+
+          <div class="trip-planner-actions">
+            <button type="button" class="btn btn-outline" data-prev="1">← Back</button>
+            <button type="button" class="btn btn-primary" data-next="3">Continue →</button>
+          </div>
+        </section>
+
+        <section class="trip-planner-step" data-step="3">
+          <div class="trip-planner-step-title">
+            <span class="trip-planner-step-icon">🧭</span>
+            <div>
+              <h3>How do you want to travel?</h3>
+              <p>Pick your transport and favorite experiences.</p>
+            </div>
+          </div>
+
+          <div class="trip-planner-field">
+            <label>Choose your travel mode</label>
+            <div class="trip-planner-transport-grid" id="tripPlannerTransport">
+              <button type="button" class="trip-planner-transport-card selected" data-mode="Flight">
+                <span>✈️</span><strong>Flight</strong>
+              </button>
+              <button type="button" class="trip-planner-transport-card" data-mode="Train">
+                <span>🚆</span><strong>Train</strong>
+              </button>
+              <button type="button" class="trip-planner-transport-card" data-mode="Bus">
+                <span>🚌</span><strong>Bus</strong>
+              </button>
+              <button type="button" class="trip-planner-transport-card" data-mode="Car">
+                <span>🚗</span><strong>Car</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="trip-planner-field">
+            <label>What do you enjoy? <small>(Select multiple)</small></label>
+            <div class="trip-planner-chip-container" id="tripPlannerPreferences">
+              <button type="button" class="trip-planner-chip" data-preference="Adventure">🏔 Adventure</button>
+              <button type="button" class="trip-planner-chip" data-preference="Relaxation">🌴 Relaxation</button>
+              <button type="button" class="trip-planner-chip" data-preference="Culture">🏛 Culture</button>
+              <button type="button" class="trip-planner-chip" data-preference="Food">🍜 Food</button>
+              <button type="button" class="trip-planner-chip" data-preference="Shopping">🛍 Shopping</button>
+            </div>
+          </div>
+
+          <div class="trip-planner-error" id="tripPlannerStep3Error" role="alert"></div>
+
+          <div class="trip-planner-actions">
+            <button type="button" class="btn btn-outline" data-prev="2">← Back</button>
+            <button type="button" class="btn btn-primary" data-next="4">Review Trip →</button>
+          </div>
+        </section>
+
+        <section class="trip-planner-step" data-step="4">
+          <div class="trip-planner-step-title">
+            <span class="trip-planner-step-icon">✨</span>
+            <div>
+              <h3>Your adventure is taking shape!</h3>
+              <p>Review your details before saving your trip.</p>
+            </div>
+          </div>
+
+          <div class="trip-planner-review">
+
+            <div class="trip-planner-review-section">
+              <div class="trip-planner-review-heading">
+                <h4>📍 Destination & Dates</h4>
+                <button type="button" data-edit="1">Edit</button>
+              </div>
+              <div id="tripPlannerReviewDestination"></div>
+            </div>
+
+            <div class="trip-planner-review-section">
+              <div class="trip-planner-review-heading">
+                <h4>👥 Travelers</h4>
+                <button type="button" data-edit="2">Edit</button>
+              </div>
+              <div id="tripPlannerReviewTravelers"></div>
+            </div>
+
+            <div class="trip-planner-review-section">
+              <div class="trip-planner-review-heading">
+                <h4>🧭 Travel Preferences</h4>
+                <button type="button" data-edit="3">Edit</button>
+              </div>
+              <div id="tripPlannerReviewPreferences"></div>
+            </div>
+
+          </div>
+
+          <div class="trip-planner-error" id="tripPlannerStep4Error" role="alert"></div>
+
+          <div class="trip-planner-actions">
+            <button type="button" class="btn btn-outline" data-prev="3">← Back</button>
+            <button type="submit" class="btn btn-primary" id="tripPlannerSaveButton">💚 Save Trip</button>
+          </div>
+        </section>
+
+      </form>
+    </section>
+
+    <section class="trip-planner-saved-section" id="tripPlannerSavedSection">
+      <div class="trip-planner-section-heading">
+        <div>
+          <span class="trip-planner-eyebrow">YOUR TRAVEL COLLECTION</span>
+          <h2>My Saved Trips</h2>
+          <p>All your planned adventures, in one place.</p>
+        </div>
+        <span class="trip-planner-trip-count" id="tripPlannerTripCount">0 Trips</span>
+      </div>
+
+      <div class="trip-planner-countdown" id="tripPlannerCountdown" aria-live="polite">
+        <span>⏳</span>
+        <div>
+          <strong id="tripPlannerCountdownText">Your next adventure awaits!</strong>
+          <small id="tripPlannerCountdownDestination">Save a trip to see your countdown.</small>
+        </div>
+      </div>
+
+      <div class="trip-planner-saved-grid" id="tripPlannerSavedTrips">
+        <div class="trip-planner-empty">
+          <span>🧳</span>
+          <h3>No trips saved yet</h3>
+          <p>Your next adventure is just a few clicks away!</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline trip-planner-print-button" id="tripPlannerPrintButton">
+        🖨 Print / Download Summary
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/trip-planner.js"></script>
+</body>
+</html>
