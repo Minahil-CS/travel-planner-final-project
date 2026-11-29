@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Budget Calculator - Wanderly</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/budget.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (do not change) ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <h1>Travel Budget Calculator</h1>
+    <p>Plan your trip expenses, track spending, and stay within budget.</p>
+  </section>
+
+  <!-- ===== YOUR PAGE CONTENT STARTS HERE ===== -->
+  <main class="container section">
+    <!-- Trip Setup Section -->
+    <section class="budget-card setup-section">
+      <div class="section-header">
+        <h2>Trip Details</h2>
+        <div class="action-buttons">
+          <button type="button" id="suggestedSplitBtn" class="btn btn-secondary">
+            Suggested Budget Split
+          </button>
+          <button type="button" id="exportCsvBtn" class="btn btn-outline">
+            Export as CSV
+          </button>
+          <button type="button" id="resetBtn" class="btn btn-danger">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="form-group">
+          <label for="totalBudget">Total Budget</label>
+          <input type="number" id="totalBudget" min="0" step="any" placeholder="e.g. 50000">
+        </div>
+
+        <div class="form-group">
+          <label for="travelers">Number of Travelers</label>
+          <input type="number" id="travelers" min="1" step="1" value="1">
+        </div>
+
+        <div class="form-group">
+          <label for="travelDays">Number of Travel Days</label>
+          <input type="number" id="travelDays" min="1" step="1" value="1">
+        </div>
+
+        <div class="form-group">
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="INR">INR (₹)</option>
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Suggested Split Display Box -->
+      <div id="suggestedSplitBox" class="suggested-box hidden"></div>
+    </section>
+
+    <!-- Summary & Chart Section -->
+    <section class="dashboard-grid">
+      <!-- Live Metrics & Progress Bar -->
+      <div class="budget-card summary-card">
+        <h2>Budget Summary</h2>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-label">Total Spent</span>
+            <strong id="totalSpent" class="stat-value">₹0.00</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Remaining Budget</span>
+            <strong id="remainingBudget" class="stat-value">₹0.00</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Budget Used</span>
+            <strong id="percentUsed" class="stat-value">0%</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Cost per Person</span>
+            <strong id="costPerPerson" class="stat-value">₹0.00</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Cost per Day</span>
+            <strong id="costPerDay" class="stat-value">₹0.00</strong>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-track">
+            <div id="progressBar" class="progress-fill"></div>
+          </div>
+          <p id="budgetWarning" class="warning-text hidden">
+            Warning: You have exceeded your total travel budget!
+          </p>
+        </div>
+      </div>
+
+      <!-- Canvas Donut Chart & Legend -->
+      <div class="budget-card chart-card">
+        <h2>Expense Breakdown</h2>
+        <div class="chart-area">
+          <canvas id="expenseChart" width="220" height="220"></canvas>
+          <ul id="chartLegend" class="chart-legend"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Expense Categories Grid -->
+    <section class="categories-section">
+      <h2>Expenses by Category</h2>
+      <div id="categoriesContainer" class="categories-grid"></div>
+    </section>
+  </main>
+  <!-- ===== YOUR PAGE CONTENT ENDS HERE ===== -->
+
+  <!-- ===== FOOTER (do not change) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/budget.js"></script>
+</body>
+</html>
