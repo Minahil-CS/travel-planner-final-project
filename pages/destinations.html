@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations - Wanderly</title>
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/destinations.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html" class="active">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE BANNER -->
+  <section class="page-banner">
+    <h1>Destination Explorer</h1>
+    <p>Search, filter and find your perfect getaway</p>
+  </section>
+
+  <!-- CONTROLS -->
+  <main class="container section">
+    <div class="dest-controls">
+      <input type="text" id="destSearch" placeholder="Search by name, country, category or attraction...">
+      <select id="destSort">
+        <option value="rating">Sort: Top Rated</option>
+        <option value="costLow">Sort: Cost Low to High</option>
+        <option value="costHigh">Sort: Cost High to Low</option>
+        <option value="name">Sort: Name A-Z</option>
+      </select>
+      <button id="destFavToggle" class="btn btn-outline">Favorites Only</button>
+    </div>
+
+    <div class="dest-filters" id="destFilters">
+      <button class="dest-filter-btn active" data-cat="All">All</button>
+      <button class="dest-filter-btn" data-cat="Beach">Beach</button>
+      <button class="dest-filter-btn" data-cat="Mountain">Mountain</button>
+      <button class="dest-filter-btn" data-cat="City">City</button>
+      <button class="dest-filter-btn" data-cat="Heritage">Heritage</button>
+      <button class="dest-filter-btn" data-cat="Adventure">Adventure</button>
+      <button class="dest-filter-btn" data-cat="Nature">Nature</button>
+    </div>
+
+    <p id="destCount" class="dest-count"></p>
+
+    <div class="grid" id="destGrid"></div>
+    <p id="destEmpty" class="dest-empty" style="display:none;">No destinations found. Try a different search or filter.</p>
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div class="dest-modal" id="destModal">
+    <div class="dest-modal-box">
+      <button class="dest-modal-close" id="destModalClose" aria-label="Close">&times;</button>
+      <div class="dest-modal-img" id="destModalImg"></div>
+      <div class="dest-modal-body">
+        <h2 id="destModalName"></h2>
+        <p class="dest-modal-meta" id="destModalMeta"></p>
+        <p id="destModalDesc"></p>
+        <div class="dest-modal-facts" id="destModalFacts"></div>
+        <h4>Top Attractions</h4>
+        <ul id="destModalList"></ul>
+        <div class="dest-modal-actions">
+          <a href="trip-planner.html" class="btn btn-primary">Plan this Trip</a>
+          <a href="hotels.html" class="btn btn-accent">Find Hotels</a>
+          <a href="budget.html" class="btn btn-outline">Estimate Budget</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/destinations.js"></script>
+</body>
+</html>
