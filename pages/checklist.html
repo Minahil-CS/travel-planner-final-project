@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Checklist | Wanderly</title>
+
+    <!-- Shared stylesheet first -->
+    <link rel="stylesheet" href="../css/global.css">
+
+    <!-- Checklist-specific stylesheet -->
+    <link rel="stylesheet" href="../css/checklist.css">
+
+    <!-- Poppins font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="checklist-navbar">
+        <a href="../index.html" class="checklist-logo">
+            <i class="fa-solid fa-earth-asia"></i> Wanderly
+        </a>
+
+        <button class="checklist-menu-btn" id="checklistMenuBtn" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="checklist-nav-links" id="checklistNavLinks">
+            <a href="../index.html">Home</a>
+            <a href="destinations.html">Destinations</a>
+            <a href="trip-planner.html">Trip Planner</a>
+            <a href="budget.html">Budget</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="hotels.html">Hotels</a>
+            <a href="checklist.html" class="checklist-nav-active">Checklist</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Banner -->
+    <header class="checklist-hero">
+        <div class="checklist-hero-content">
+            <span class="checklist-hero-tag">
+                <i class="fa-solid fa-suitcase"></i> YOUR TRAVEL COMPANION
+            </span>
+
+            <h1>Travel Checklist</h1>
+
+            <p>Pack smart, travel light, and make every journey unforgettable!</p>
+        </div>
+
+        <div class="checklist-hero-decoration">
+            <i class="fa-solid fa-plane"></i>
+        </div>
+    </header>
+
+    <!-- Main Checklist -->
+    <main class="checklist-main">
+
+        <!-- Progress -->
+        <section class="checklist-progress-card">
+            <div class="checklist-progress-info">
+                <span class="checklist-section-label">YOUR PACKING PROGRESS</span>
+                <h2>Ready for your adventure?</h2>
+                <p id="checklistProgressMessage">Let's get packing!</p>
+
+                <div class="checklist-progress-count">
+                    <span id="checklistPackedCount">0</span>
+                    <span> items packed</span>
+                </div>
+            </div>
+
+            <div class="checklist-circle-wrapper">
+                <svg class="checklist-progress-svg" viewBox="0 0 140 140">
+                    <circle class="checklist-progress-bg"
+                            cx="70" cy="70" r="58"></circle>
+
+                    <circle class="checklist-progress-bar"
+                            id="checklistProgressCircle"
+                            cx="70" cy="70" r="58"></circle>
+                </svg>
+
+                <div class="checklist-circle-text">
+                    <strong id="checklistPercentage">0%</strong>
+                    <span>COMPLETED</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Template and Actions -->
+        <section class="checklist-toolbar">
+            <div class="checklist-template-box">
+                <label for="checklistTemplate">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    Quick Packing Template
+                </label>
+
+                <select id="checklistTemplate">
+                    <option value="">Choose trip type</option>
+                    <option value="Beach">Beach Trip</option>
+                    <option value="Mountain">Mountain Adventure</option>
+                    <option value="City">City Trip</option>
+                    <option value="Business">Business Trip</option>
+                    <option value="International">International Trip</option>
+                </select>
+            </div>
+
+            <div class="checklist-toolbar-actions">
+                <button id="checklistCheckAll" class="checklist-action-btn">
+                    <i class="fa-solid fa-check-double"></i> Check All
+                </button>
+
+                <button id="checklistUncheckAll" class="checklist-action-btn">
+                    <i class="fa-solid fa-rotate-left"></i> Uncheck All
+                </button>
+
+                <button id="checklistReset" class="checklist-action-btn checklist-reset-btn">
+                    <i class="fa-solid fa-arrows-rotate"></i> Reset to Default
+                </button>
+
+                <button id="checklistPrint" class="checklist-action-btn checklist-print-btn">
+                    <i class="fa-solid fa-print"></i> Print Checklist
+                </button>
+            </div>
+        </section>
+
+        <!-- Search and Filter -->
+        <section class="checklist-search-filter">
+
+            <div class="checklist-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search"
+                       id="checklistSearch"
+                       placeholder="Search your packing items..."
+                       aria-label="Search packing items">
+            </div>
+
+            <div class="checklist-filter-buttons">
+                <button class="checklist-filter-btn active" data-filter="all">All</button>
+                <button class="checklist-filter-btn" data-filter="packed">Packed</button>
+                <button class="checklist-filter-btn" data-filter="unpacked">Not Packed</button>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="checklist-categories" id="checklistCategories">
+            <!-- Categories are generated by JavaScript -->
+        </section>
+
+        <!-- Add Item -->
+        <section class="checklist-add-card">
+            <div class="checklist-add-heading">
+                <div class="checklist-add-icon">
+                    <i class="fa-solid fa-plus"></i>
+                </div>
+
+                <div>
+                    <h2>Add Your Own Item</h2>
+                    <p>Don't forget anything important for your journey.</p>
+                </div>
+            </div>
+
+            <form id="checklistAddForm" class="checklist-add-form">
+                <input type="text"
+                       id="checklistNewItem"
+                       placeholder="Enter an item name..."
+                       maxlength="100"
+                       required>
+
+                <select id="checklistNewCategory" required>
+                    <option value="Documents">Documents</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Toiletries">Toiletries</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Medicines">Medicines</option>
+                    <option value="Money">Money</option>
+                    <option value="Misc">Misc</option>
+                </select>
+
+                <button type="submit" class="checklist-add-btn">
+                    <i class="fa-solid fa-plus"></i> Add Item
+                </button>
+            </form>
+        </section>
+
+        <!-- Footer note -->
+        <section class="checklist-bottom-note">
+            <i class="fa-solid fa-leaf"></i>
+            <p>Travel prepared. Explore freely. Make memories everywhere.</p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="checklist-footer">
+        <p>© 2026 Wanderly | Travel smarter, explore further.</p>
+    </footer>
+
+    <script src="../js/checklist.js"></script>
+</body>
+</html>
