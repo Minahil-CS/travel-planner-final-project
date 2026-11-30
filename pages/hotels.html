@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotels - Wanderly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/hotels.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (do not change) ===== -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="../index.html" class="nav-logo">Wander<span>ly</span></a>
+      <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+      <nav class="nav-links">
+        <a href="../index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="trip-planner.html">Trip Planner</a>
+        <a href="budget.html">Budget</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="hotels.html">Hotels</a>
+        <a href="checklist.html">Checklist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE BANNER ===== -->
+  <section class="page-banner">
+    <h1>Find Your Perfect Stay</h1>
+    <p>Discover comfortable stays and unforgettable experiences wherever your journey takes you.</p>
+  </section>
+
+  <!-- ===== YOUR PAGE CONTENT STARTS HERE ===== -->
+  <main class="container section">
+    <div class="hotels-page">
+      <section class="hotels-search-panel" aria-label="Search hotels">
+        <h2 class="hotels-search-heading">Find Your Perfect Stay</h2>
+        <form class="hotels-search-form" id="hotelsSearchForm" novalidate>
+          <div class="hotels-field">
+            <label for="hotelsCity">City</label>
+            <select id="hotelsCity" name="city">
+              <option value="all">All Cities</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Goa">Goa</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Jaipur">Jaipur</option>
+              <option value="Ooty">Ooty</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Kochi">Kochi</option>
+            </select>
+          </div>
+          <div class="hotels-field">
+            <label for="hotelsCheckIn">Check-in</label>
+            <input type="date" id="hotelsCheckIn" name="checkIn">
+            <span class="hotels-error-message" id="hotelsCheckInError"></span>
+          </div>
+          <div class="hotels-field">
+            <label for="hotelsCheckOut">Check-out</label>
+            <input type="date" id="hotelsCheckOut" name="checkOut">
+            <span class="hotels-error-message" id="hotelsCheckOutError"></span>
+          </div>
+          <div class="hotels-field">
+            <label for="hotelsGuests">Guests</label>
+            <input type="number" id="hotelsGuests" name="guests" min="1" max="10" value="2">
+            <span class="hotels-error-message" id="hotelsGuestsError"></span>
+          </div>
+          <div class="hotels-field">
+            <label for="hotelsRooms">Rooms</label>
+            <input type="number" id="hotelsRooms" name="rooms" min="1" max="5" value="1">
+            <span class="hotels-error-message" id="hotelsRoomsError"></span>
+          </div>
+          <div class="hotels-field hotels-search-submit-wrap">
+            <button type="submit" class="hotels-search-button">Search Hotels</button>
+          </div>
+        </form>
+        <p class="hotels-nights-summary" id="hotelsNightsSummary" aria-live="polite"></p>
+      </section>
+
+      <div class="hotels-mobile-filter-toggle">
+        <button type="button" id="hotelsMobileFilterToggle" aria-expanded="false" aria-controls="hotelsFilterSidebar">
+          Filters
+        </button>
+      </div>
+
+      <div class="hotels-results-layout">
+        <aside class="hotels-filter-sidebar" id="hotelsFilterSidebar">
+          <div class="hotels-filter-header">
+            <h3>Filters</h3>
+            <button type="button" class="hotels-clear-filters" id="hotelsClearFilters">Clear All Filters</button>
+          </div>
+
+          <div class="hotels-filter-group">
+            <h4>Price Range</h4>
+            <input type="range" id="hotelsPriceRange" min="500" max="20000" step="500" value="20000">
+            <div class="hotels-price-range-value">Up to <span id="hotelsPriceRangeValue"></span></div>
+          </div>
+
+          <div class="hotels-filter-group">
+            <h4>Star Rating</h4>
+            <div class="hotels-checkbox-list" id="hotelsStarFilters">
+              <label class="hotels-checkbox"><input type="checkbox" value="5"><span>5 Star</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="4"><span>4 Star</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="3"><span>3 Star</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="2"><span>2 Star</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="1"><span>1 Star</span></label>
+            </div>
+          </div>
+
+          <div class="hotels-filter-group">
+            <h4>Property Type</h4>
+            <div class="hotels-checkbox-list" id="hotelsTypeFilters">
+              <label class="hotels-checkbox"><input type="checkbox" value="Resort"><span>Resort</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Hotel"><span>Hotel</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Villa"><span>Villa</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Hostel"><span>Hostel</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Homestay"><span>Homestay</span></label>
+            </div>
+          </div>
+
+          <div class="hotels-filter-group">
+            <h4>Amenities</h4>
+            <div class="hotels-checkbox-list" id="hotelsAmenityFilters">
+              <label class="hotels-checkbox"><input type="checkbox" value="WiFi"><span>WiFi</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Pool"><span>Pool</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Parking"><span>Parking</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Breakfast"><span>Breakfast</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Gym"><span>Gym</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="Spa"><span>Spa</span></label>
+              <label class="hotels-checkbox"><input type="checkbox" value="AC"><span>AC</span></label>
+            </div>
+          </div>
+        </aside>
+
+        <section class="hotels-results-main">
+          <div class="hotels-results-header">
+            <div>
+              <h3 class="hotels-results-heading">Available Stays</h3>
+              <p class="hotels-result-count" id="hotelsResultCount" aria-live="polite"></p>
+            </div>
+            <div class="hotels-sort-wrap">
+              <label for="hotelsSort">Sort by</label>
+              <select id="hotelsSort">
+                <option value="default">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Rating: Highest First</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="hotels-hotel-grid" id="hotelsGrid"></div>
+          <div class="hotels-empty-state" id="hotelsEmptyState" hidden>
+            <h3>No hotels found</h3>
+            <p>Try adjusting your search or filters to see more stays.</p>
+            <button type="button" id="hotelsEmptyClearFilters" class="hotels-clear-filters">Clear Filters</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="hotels-bookings-section" aria-label="My Bookings">
+        <h3>My Bookings</h3>
+        <div class="hotels-bookings-list" id="hotelsBookingsList"></div>
+        <div class="hotels-empty-state" id="hotelsBookingsEmptyState" hidden>
+          <h3>No bookings yet</h3>
+          <p>Your confirmed stays will show up here once you book a hotel.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="hotels-modal-overlay" id="hotelsDetailsModal" hidden>
+      <div class="hotels-details-modal" role="dialog" aria-modal="true" aria-labelledby="hotelsDetailsModalTitle">
+        <button type="button" class="hotels-modal-close" id="hotelsDetailsModalClose" aria-label="Close details">&times;</button>
+        <div id="hotelsDetailsModalBody"></div>
+      </div>
+    </div>
+
+    <div class="hotels-modal-overlay" id="hotelsBookingModal" hidden>
+      <div class="hotels-booking-modal" role="dialog" aria-modal="true" aria-labelledby="hotelsBookingModalTitle">
+        <button type="button" class="hotels-modal-close" id="hotelsBookingModalClose" aria-label="Close booking">&times;</button>
+        <div id="hotelsBookingModalBody"></div>
+      </div>
+    </div>
+  </main>
+  <!-- ===== YOUR PAGE CONTENT ENDS HERE ===== -->
+
+  <!-- ===== FOOTER (do not change) ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Wanderly</h4>
+          <p>Plan smarter. Travel better.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="destinations.html">Destinations</a></p>
+          <p><a href="trip-planner.html">Trip Planner</a></p>
+          <p><a href="hotels.html">Hotels</a></p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p><a href="contact.html">Get in touch</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">&copy; 2026 Wanderly. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../js/hotels.js"></script>
+</body>
+</html>
